@@ -1,6 +1,6 @@
 # MPX Meter · Yps Broadcast
 
-**Monitorização e análise de emissões FM com RTL-SDR · v0.34**
+**Monitorização e análise de emissões FM com RTL-SDR · v0.35**
 
 O MPX Meter reúne receção FM, análise do sinal composto MPX, descodificação RDS, escuta estéreo e registo de medições numa aplicação para Windows. Permite acompanhar a modulação, a potência MPX, o piloto estéreo, a banda RDS e os espectros RF/MPX.
 
@@ -8,11 +8,30 @@ A aplicação funciona localmente, sem GNU Radio, Radioconda ou Python. A distri
 
 > Versão de monitorização em desenvolvimento. Os cálculos foram ensaiados com sinais sintéticos; a precisão em receção física ainda requer validação. As leituras não substituem um analisador de modulação calibrado.
 
+## Novidades da v0.35
+
+[Descarregar a v0.35 para Windows x64](https://github.com/ypselon/MPX-Meter/releases/tag/v0.35) · **Standalone** inclui o .NET. **Minimal** requer o .NET 8 Desktop Runtime x64.
+
+### Diagnóstico RDS
+
+Abra **Análise FM → RDS · Dados e qualidade → Grupos e diagnóstico**.
+
+- **Estabilidade do PI** mostra quantos grupos válidos dos últimos 10 segundos correspondem ao PI confirmado. Compare esta percentagem com o BLER e a cobertura, sobretudo se houver poucos grupos.
+- **Grupos RDS** apresenta contagem, percentagem, grupos por segundo, intervalo médio e tempo desde a última receção de cada tipo.
+- **Constelação diferencial de 57 kHz** mostra a dispersão dos símbolos numa escala relativa.
+- **Histórico RDS** conserva até 500 entradas com os primeiros valores e as alterações de PI, PS, RT, PTY, TP, TA, AF e CT. Exporte o CSV antes de mudar de frequência ou saltar para outra posição do WAV.
+- **Autoteste RDS** verifica o descodificador com sinal sintético e ruído. A versão também melhora a atualização de RadioText e das frequências alternativas.
+
+### Alarmes e gravação de excertos
+
+A v0.35 tem **14 regras**. Em **Alarmística → Perfil de alarmes**, pode ativar três novas regras, desligadas por predefinição. Introduza o PI esperado em quatro dígitos hexadecimais, o tempo máximo sem alteração de RadioText ou o grupo RDS esperado de 0A a 15B. Se a estação emitir texto fixo, mantenha o alarme de RadioText desligado.
+
+Em **Alarmística**, escolha **Pasta WAV** e ative a gravação por alarme em áudio L/R ou MPX. Cada excerto inclui até 30 segundos antes e 10 segundos depois da confirmação. Alarmes próximos podem partilhar um ficheiro de até 60 segundos. **Guardar últimos 30 s** permite guardar manualmente o sinal já acumulado. A gravação por alarme começa desligada.
+
 ## Novidades entre a v0.32 e a v0.34
 
 A v0.34 reúne as funções desenvolvidas durante a etapa de testes v0.33 e a evolução posterior. O descritivo seguinte corresponde a funções já implementadas, não a uma lista de funcionalidades futuras.
 
-**Disponibilidade:** a v0.34 está publicada nos pacotes **Standalone** e **Minimal**. Os links na secção Descarregar apontam para a nova release.
 
 ### Interface e organização
 
@@ -74,13 +93,13 @@ A v0.34 reúne as funções desenvolvidas durante a etapa de testes v0.33 e a ev
 - Correção da ordem de configuração do ganho e dos AGCs após a sintonia, para evitar a perda dessas definições numa reinicialização do sintonizador.
 - Os dados de sessão são mantidos em memória; devem ser exportados quando for necessário conservá-los depois de fechar ou reiniciar a aquisição.
 
-**Distribuição da v0.34:** pacotes **Standalone** e **Minimal**, ambos com `MPX-Meter.exe`. A Standalone inclui o .NET; a Minimal requer .NET 8 Desktop Runtime x64. Mantêm-se RTL-SDR/WinUSB para receção real, português de Portugal e inglês internacional. Os pacotes de distribuição não incluem o código-fonte da aplicação nem configurações pessoais.
+**Distribuição da v0.35:** pacotes **Standalone** e **Minimal**, ambos com `MPX-Meter.exe`. A Standalone inclui o .NET; a Minimal requer .NET 8 Desktop Runtime x64. Mantêm-se RTL-SDR/WinUSB para receção real, português de Portugal e inglês internacional. Os pacotes de distribuição não incluem o código-fonte da aplicação nem configurações pessoais.
 
 **Validação local:** 866 verificações automáticas, revisão da interface PT/EN e ensaios dos dois executáveis com gravação/reprodução MPX. True Peak e LRA foram ensaiados com reproduções sintéticas dos sinais descritos nas normas; o conjunto original completo da EBU não foi ensaiado.
 
 ## Imagens de referência da v0.32 e guia de utilização
 
-As imagens seguintes referem-se à v0.32. O guia de utilização foi atualizado para a distribuição v0.34; a nova organização e as funções acrescentadas estão descritas acima.
+As imagens seguintes referem-se à v0.32. O guia de utilização foi atualizado para a distribuição v0.35; a nova organização e as funções acrescentadas estão descritas acima.
 
 
 Capturas da **v0.32 em modo Demonstração**, geradas pela própria aplicação. Os dados de estação e as medições mostrados são de um sinal sintético de teste, não de uma emissão recebida por antena. Os mesmos painéis estão disponíveis nas versões Standalone e Minimal.
@@ -120,12 +139,12 @@ Fonte, USB, saída de áudio, ganho/AGC, PPM, filtro RF, gráfico MPX, língua e
 
 ## Descarregar
 
-Abrir a [Release v0.34](https://github.com/ypselon/MPX-Meter/releases/tag/v0.34) e escolher:
+Abrir a [Release v0.35](https://github.com/ypselon/MPX-Meter/releases/tag/v0.35) e escolher:
 
 | Versão | .NET no computador | Pacote |
 | --- | --- | --- |
-| **Standalone** | **Não é necessário instalar .NET**; runtime incluído | [MPX-Meter-0.34-Standalone-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.34/MPX-Meter-0.34-Standalone-Windows-x64.zip) · cerca de 67 MB |
-| **Minimal** | Requer .NET 8 Desktop Runtime x64 instalado | [MPX-Meter-0.34-Minimal-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.34/MPX-Meter-0.34-Minimal-Windows-x64.zip) |
+| **Standalone** | **Não é necessário instalar .NET**; runtime incluído | [MPX-Meter-0.35-Standalone-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.35/MPX-Meter-0.35-Standalone-Windows-x64.zip) · cerca de 67 MB |
+| **Minimal** | Requer .NET 8 Desktop Runtime x64 instalado | [MPX-Meter-0.35-Minimal-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.35/MPX-Meter-0.35-Minimal-Windows-x64.zip) |
 
 **Standalone:** extrair para uma pasta e abrir **MPX-Meter.exe**. Manter juntos o EXE, `rtlsdr.dll` e `LICENSE`. O runtime está incluído no EXE; algumas bibliotecas são extraídas automaticamente para a pasta temporária do Windows no primeiro arranque.
 
@@ -354,7 +373,7 @@ A identificação **Yps Broadcast** não constitui assinatura digital Authentico
 
 # English — MPX Meter · Yps Broadcast
 
-**FM broadcast monitoring and analysis with RTL-SDR · v0.34**
+**FM broadcast monitoring and analysis with RTL-SDR · v0.35**
 
 MPX Meter combines FM reception, composite MPX signal analysis, RDS decoding, stereo listening and measurement logging in a Windows application. It displays modulation, MPX power, the stereo pilot, the RDS band and RF/MPX spectra.
 
@@ -362,11 +381,30 @@ The application runs locally without GNU Radio, Radioconda or Python. It is dist
 
 > This monitoring application is under development. Calculations have been tested with synthetic signals; accuracy during hardware reception still requires validation. Readings do not replace a calibrated modulation analyser.
 
+## What's new in v0.35
+
+[Download v0.35 for Windows x64](https://github.com/ypselon/MPX-Meter/releases/tag/v0.35) · **Standalone** includes .NET. **Minimal** requires the .NET 8 Desktop Runtime x64.
+
+### RDS diagnostics
+
+Open **FM Analysis → RDS → Groups & diagnostics**.
+
+- **PI stability** shows how many valid groups received in the last 10 seconds match the confirmed PI. Check coverage and BLER alongside it, especially with few observations.
+- **RDS groups** shows counts, percentages, groups per second, mean intervals and time since last reception for each type.
+- The **57 kHz differential constellation** shows relative symbol dispersion.
+- **RDS history** keeps up to 500 entries, including initial values and changes to PI, PS, RT, PTY, TP, TA, AF and CT. Export the CSV before retuning or seeking in a WAV file.
+- The **RDS self-test** checks the decoder with synthetic modulation and noise. This release also improves RadioText and alternative frequency updates.
+
+### Alarms and recording
+
+Version 0.35 has **14 rules**. The three new rules are off by default. In the **Alarm profile**, enter the expected four-digit hexadecimal PI, the time without a new complete RadioText message or a required group from 0A to 15B. Leave the RadioText rule off for stations with static text.
+
+Under **Alarms**, choose a **WAV folder** and enable L/R audio or MPX alarm recording. Each clip covers up to 30 seconds before confirmation and 10 seconds afterwards. Nearby alarms may share one file of up to 60 seconds. Use **Save last 30 s** to save the available history manually. Alarm recording is off by default.
+
 ## Changes from v0.32 to v0.34
 
 Version 0.34 combines the features developed during the v0.33 testing stage and subsequent work. This section describes implemented features rather than a future roadmap.
 
-**Availability:** v0.34 is published as **Standalone** and **Minimal** packages. The Download section links to the new release.
 
 ### Interface and navigation
 
@@ -428,13 +466,13 @@ Version 0.34 combines the features developed during the v0.33 testing stage and 
 - Corrected gain/AGC configuration order after tuning so tuner reinitialization does not discard those settings.
 - Session data is kept in memory; export it to retain it after closing or restarting acquisition.
 
-**v0.34 distribution:** **Standalone** and **Minimal** packages, both launched through `MPX-Meter.exe`. Standalone includes .NET; Minimal requires .NET 8 Desktop Runtime x64. RTL-SDR/WinUSB remain necessary for live reception. Portuguese (Portugal) and English (International) remain available. Distribution packages contain no application source code or personal settings.
+**v0.35 distribution:** **Standalone** and **Minimal** packages, both launched through `MPX-Meter.exe`. Standalone includes .NET; Minimal requires .NET 8 Desktop Runtime x64. RTL-SDR/WinUSB remain necessary for live reception. Portuguese (Portugal) and English (International) remain available. Distribution packages contain no application source code or personal settings.
 
 **Local validation:** 866 automatic checks, PT/EN interface review and recording/MPX playback checks on both executables. True Peak and LRA were tested with synthetic recreations of the specified signals; the complete original EBU test set was not tested.
 
 ## v0.32 reference screenshots and user guide
 
-The following images show v0.32. The user guide has been updated for v0.34; its new layout and additional features are described above.
+The following images show v0.32. The user guide has been updated for v0.35; its new layout and additional features are described above.
 
 
 Screenshots of **v0.32 in Demo mode**, generated by the application itself. Station data and readings shown come from a synthetic test signal, not an over-the-air broadcast. The same panels are available in both Standalone and Minimal versions. These captures show the Portuguese interface; English (International) can be selected in Settings.
@@ -474,12 +512,12 @@ Source, USB, audio output, gain/AGC, PPM, RF filter, MPX graph, language and aut
 
 ## Download
 
-Open [Release v0.34](https://github.com/ypselon/MPX-Meter/releases/tag/v0.34) and choose:
+Open [Release v0.35](https://github.com/ypselon/MPX-Meter/releases/tag/v0.35) and choose:
 
 | Version | .NET on the computer | Package |
 | --- | --- | --- |
-| **Standalone** | **No .NET installation required**; runtime included | [MPX-Meter-0.34-Standalone-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.34/MPX-Meter-0.34-Standalone-Windows-x64.zip) · approximately 67 MB |
-| **Minimal** | Requires an installed .NET 8 Desktop Runtime x64 | [MPX-Meter-0.34-Minimal-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.34/MPX-Meter-0.34-Minimal-Windows-x64.zip) |
+| **Standalone** | **No .NET installation required**; runtime included | [MPX-Meter-0.35-Standalone-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.35/MPX-Meter-0.35-Standalone-Windows-x64.zip) · approximately 67 MB |
+| **Minimal** | Requires an installed .NET 8 Desktop Runtime x64 | [MPX-Meter-0.35-Minimal-Windows-x64.zip](https://github.com/ypselon/MPX-Meter/releases/download/v0.35/MPX-Meter-0.35-Minimal-Windows-x64.zip) |
 
 **Standalone:** extract to a folder and open **MPX-Meter.exe**. Keep the EXE, `rtlsdr.dll` and `LICENSE` together. The runtime is included in the EXE; some libraries are automatically extracted to the Windows temporary folder on first launch.
 
